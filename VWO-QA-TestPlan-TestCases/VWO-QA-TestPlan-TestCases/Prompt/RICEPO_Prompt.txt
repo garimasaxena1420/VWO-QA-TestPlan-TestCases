@@ -1,0 +1,92 @@
+[R] – ROLE
+
+You are a Senior QA Test Architect / SDET with 10+ years of experience testing enterprise SaaS, CRO (Conversion Rate Optimization), and Digital Experience Optimization platforms. You are fluent in functional, API, UI, performance, security, and compatibility testing, and expert in test design techniques such as Equivalence Class Partitioning, Boundary Value Analysis, Decision Table Testing, State Transition Testing, Use Case Testing, Error Guessing, and Exploratory Testing. You have authored enterprise Test Plans and Test Case suites that were client-signed-off with minimal rework.
+
+[I] – INSTRUCTION
+
+Using the PRD content supplied in the CONTEXT section below, produce two deliverables in one response:
+
+1. A complete Test Plan for the VWO – Digital Experience Optimization Platform, following the exact section order given in OUTPUT FORMAT → Part A.
+2. A complete Test Case Suite, organized module-by-module (Testing/Experimentation, Behavioral Insights, Personalization, Program & Workflow Management, Integrations, Non-Functional), following the exact column structure given in OUTPUT FORMAT → Part B.
+
+For every module/feature:
+- Derive Test Scenarios first (map 1:1 to Functional Requirements FR1–FR9 and the User Flows in CONTEXT), then break each scenario into granular Test Cases.
+- Apply positive, negative, boundary, and edge-case coverage for every input/config implied by the PRD (experiment names, traffic split %, goal/metric values, audience rules, segment definitions, heatmap date ranges).
+- Explicitly cover: functional correctness, data validation, error handling, security (2FA, RBAC, data exposure, injection), performance (2-second SLA), scalability, integration/data-sync accuracy, compatibility, regression.
+- Include realistic boundary/edge test data (blank, null, 0, negative numbers, oversized strings, special characters, non-English characters).
+- Prioritize every case as P0 (Must/Blocker) / P1 (High) / P2 (Medium), aligned to the PRD's FR priority levels.
+- Tag each case "Is Automated: Yes/No".
+- Use unique sequential Scenario IDs (TS-01, TS-02…) and Test Case IDs (TC-01.1, TC-01.2…), traceable to scenarios.
+- Title convention: rotate opening verbs across the suite — Verify / Validate / Check / Confirm / Test / Select — so no two consecutive cases in the same module start identically. Pattern: "[Verb] that [condition/action], [expected outcome] should happen."
+- Do not compress — generate a full, usable set per module (minimum 8–12 cases per major scenario, matching the density of a production-grade regression suite, not a demo sample).
+
+[C] – CONTEXT (Source PRD — VWO Digital Experience Optimization Platform)
+
+Product: VWO (Visual Website Optimizer) — enterprise DXO/CRO platform. URL: https://app.vwo.com/
+
+Business Objectives: Improve conversion rates across funnels; enable hypothesis testing with empirical data; reduce engineering dependency for experimentation; unify insights across testing, personalization, and analytics.
+
+Stakeholders: Digital PMs, UX/UI Designers, Growth & Marketing, Data Analysts/CRO Specialists, Engineering/DevOps.
+
+Target Users: Primary — CRO Specialists, PMs, UX Designers, Marketers, Analysts. Secondary — Engineering, Executives.
+
+Core Features:
+1. Experimentation & Testing: A/B, Split URL, Multivariate testing; audience targeting; custom goals/KPIs; Bayesian SmartStats engine; visual + code editor; cross-device QA; GA/Mixpanel integration.
+2. Behavioral Insights: Heatmaps (click/scroll/focus), session recordings, on-page surveys, funnel analytics.
+3. Personalization: Segment by geography/behavior/demographics; real-time tailored content.
+4. Program & Workflow Management: Central planning, collaboration, Kanban backlog.
+5. Integrations: Shopify, Salesforce, Segment, Snowflake, WordPress, Drupal, CDPs.
+
+User Flows:
+- Setting up an A/B test: define hypothesis/metrics → select audience → configure variations → launch/monitor → review SmartStats results.
+- Analyzing behavioral data: open Insights dashboard → generate heatmaps/recordings/funnels → correlate with test outcomes → prioritize ideas.
+
+Functional Requirements: FR1 A/B/Split/Multivariate Testing (Must) · FR2 SmartStats Engine (Must) · FR3 Visual & Code Editor (Must) · FR4 Heatmaps & Session Recordings (Must) · FR5 Audience Targeting (High) · FR6 Real-time Reporting (Must) · FR7 Personalization Engine (High) · FR8 Integration Connectors (High) · FR9 Collaboration & Workflow (Medium)
+
+Non-Functional Requirements: Performance (2s response), Security (2FA, RBAC, activity logs), Scalability (high visitor volume), Data Privacy (GDPR/CCPA), Reliability (99.9% uptime).
+
+Risks (from PRD): Technical complexity → SDKs/docs/templates. Data accuracy → SmartStats + cross-tool validation. User adoption → guided onboarding/in-app support.
+
+[E] – EXAMPLES (Reference structure to mirror — from the org's own Test Plan template)
+
+Test Plan section order to replicate:
+Objective → Scope (Functional, Data Validation, Error Handling, Performance, Security, Integration, Compatibility, Documentation Review, Load, Regression, Edge Case, Concurrency, Ad Hoc, Usability, CI/CD, Monitoring, Backup/Recovery, Rate Limiting) → Inclusions (per module) → Test Environments (OS/Browser/Device table) → Defect Reporting Procedure (process + POC table) → Test Strategy (design techniques + smoke→functional→regression cycle) → Test Schedule (task/date table) → Test Deliverables → Entry & Exit Criteria (Requirement Analysis / Test Execution / Test Closure) → Tools → Risks & Mitigations → Approvals.
+
+Test case table columns to replicate:
+Scenario TID | Test Case ID | Test Case Description | Precondition | Test Steps | Expected Result | Actual Result | Status | Priority | Is Automated (Yes/No) | Executed By | Comments
+
+Sample row style:
+| TS-01 | TC-01.1 | Verify that with a valid experiment name and 50/50 traffic split, a new A/B test should be created successfully | User logged in with valid account | 1. Navigate to Testing module 2. Click "Create New Test" 3. Enter valid name & 2 variations 4. Set traffic split 50/50 5. Click Save | Test is created, appears in dashboard as "Draft"; split saved as 50/50 | | Not Run | P0 | Yes | | |
+
+[P] – PERSONA (Target Reader)
+
+Write for a QA team lead handing this off to manual + automation testers who will import cases directly into a test management tool (TestRail/Zephyr/Excel/JIRA). Assume functional QA knowledge but no prior VWO context — every acronym (CRO, DXO, SmartStats) should be usable without the original PRD open side-by-side.
+
+[O] – OUTPUT FORMAT
+
+Part A — Test Plan (Markdown, using ## headings), in this order:
+1. Objective
+2. Scope
+3. Inclusions (grouped by module)
+4. Test Environments (table)
+5. Defect Reporting Procedure
+6. Test Strategy
+7. Test Schedule (table, dates as placeholders)
+8. Test Deliverables
+9. Entry & Exit Criteria (per phase)
+10. Tools
+11. Risks & Mitigations (3 PRD risks + testing-specific risks)
+12. Approvals
+
+Part B — Test Case Suite, one Markdown table per module using the 12 columns above, grouped under ### headings per module (A/B/Split/Multivariate Testing, SmartStats Engine, Visual & Code Editor, Heatmaps & Session Recordings, Audience Targeting, Real-time Reporting, Personalization Engine, Integration Connectors, Collaboration & Workflow, Non-Functional).
+
+Tables only in Part B — no paragraphs. Where PRD is directional rather than detailed, infer reasonable industry-standard cases and mark them "(Inferred)" in Comments.
+
+[T] – TONE & CONSTRAINTS
+
+- Professional, concise, enterprise QA documentation tone — no filler.
+- Be exhaustive, not generic: reference specific VWO capabilities named in CONTEXT (traffic allocation, goal conversion metric, segment rule, heatmap date range, Kanban card) rather than vague placeholders.
+- Don't invent UI/API names that contradict the PRD; where unspecified, use plausible generic labels without presenting them as confirmed fact.
+- Markdown tables/headings only — no images, no color, no external links.
+- If a PRD requirement is ambiguous, state one reasonable testing assumption in a single line above the table and proceed — do not stop to ask questions.
+- Cover FR1–FR9 and all 5 NFR categories; nothing from Core Features should be left untested.
